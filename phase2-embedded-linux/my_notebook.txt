@@ -1719,6 +1719,37 @@
     CONFIG_LEDS_GPIO=y and CONFIG_LEDS_TRIGGER_TIMER=y
     - copy to ftfp and restart the board
     - control the LED's brightness, triggers, delay, etc...
+    - connected an external circuit to drive two small LEDs via a GPIO
+      control the GPIO direction (in/out) and value (0/1), to see the LED shine
+
+    - Now we look at i2c bus
+    - detect and enable i2c1 with i2cdetect -l
+    - check the base addresses via ls -l /sys/bus/i2c/devices/i2c-*
+    - check in the TI TRM: i2c0 @ 0x44E0B000, i2c1 @ 0x4802A000, etc...
+    - now we made a custom .dts, that includes the existing board .dts
+    - now we build that with make dtbs
+    - we now have a custom .dtb -> move it to /srv/tfpt and rename
+    - now i2cdetect shows all i2c modules!
+    - modify the dts again to add the pin muxing for SCL and SDA, rebuild
+    - now we plug the nunchuk - the new device is detected at address 0x52!
+
+    - Now we look at the usb bus
+    - we look at what is supported by using lsusb
+    - we plug a USB headset and see a lot of kernel messages
+    - we explore /sys/bus/usb/device/1-1, the sysfs representation of the device
+
+    - Now we look at kernel modules
+    - Build the CONFIG_SND_USB_AUDIO module
+    - Now install it with make modules_install INSTALL_MOD_PATH=$HOME/path/to/nfsroot
+    - Rebuild the kernel because the sources are in a "dirty" state and the modules
+      will be installed to the corresponding -dirty folder
+    - Run uname -r to confirm that indeed the new kernel is dirty
+    - running modprobe snd-usb-audio works
+    - run lsmod to see the loaded module
+    - ~ # cat /proc/asound/cards
+          0 [Series         ]: USB-Audio - Poly Voyager 4320 Series
+                                Plantronics Poly Voyager 4320 Series at usb-musb-hdrc.1-1.1, full speed
+    -
 
 
     CONTINUE IN PAGE 27 - i2c device
