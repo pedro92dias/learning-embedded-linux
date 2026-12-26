@@ -1749,10 +1749,18 @@
     - ~ # cat /proc/asound/cards
           0 [Series         ]: USB-Audio - Poly Voyager 4320 Series
                                 Plantronics Poly Voyager 4320 Series at usb-musb-hdrc.1-1.1, full speed
-    -
+
+    - Now we compile a out-of-tree kernel module for the Nunchunk
+    - We use the linux kernel toplevel Makefile (-C option) and also indicate
+      that we want a module (M option)
+    - Install kernel module, reboot and load using modprobe
+    - check /sys/bus/i2c, it shows nunchuk directory in drivers now but no link
+      to a device yet...
+
+    - Now we modify the device tree to declare the Nunchuck device
 
 
-    CONTINUE IN PAGE 27 - i2c device
+    CONTINUE IN PAGE 34
 
   ********************************************************
 
