@@ -1,0 +1,62 @@
+From 2c7439e7c05ccfca18ba83075ee9a4af195d6d93 Mon Sep 17 00:00:00 2001
+From: pedro92dias <pedro.d.amaral@gmail.com>
+Date: Sun, 27 Dec 2026 00:07:53 +0100
+Subject: [PATCH] Custom DTS for Bootlin lab work
+
+Signed-off-by: pedro92dias <pedro.d.amaral@gmail.com>
+---
+ arch/arm/boot/dts/ti/omap/Makefile            |  1 +
+ .../dts/ti/omap/am335x-boneblack-pedro.dts    | 28 +++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 arch/arm/boot/dts/ti/omap/am335x-boneblack-pedro.dts
+
+diff --git a/arch/arm/boot/dts/ti/omap/Makefile b/arch/arm/boot/dts/ti/omap/Makefile
+index d2b590004fed..a0816d36e029 100644
+--- a/arch/arm/boot/dts/ti/omap/Makefile
++++ b/arch/arm/boot/dts/ti/omap/Makefile
+@@ -87,6 +87,7 @@ dtb-$(CONFIG_SOC_AM33XX) += \
+ 	am335x-base0033.dtb \
+ 	am335x-bone.dtb \
+ 	am335x-boneblack.dtb \
++	am335x-boneblack-pedro.dtb \
+ 	am335x-boneblack-wireless.dtb \
+ 	am335x-boneblue.dtb \
+ 	am335x-bonegreen.dtb \
+diff --git a/arch/arm/boot/dts/ti/omap/am335x-boneblack-pedro.dts b/arch/arm/boot/dts/ti/omap/am335x-boneblack-pedro.dts
+new file mode 100644
+index 000000000000..c87acab5bc94
+--- /dev/null
++++ b/arch/arm/boot/dts/ti/omap/am335x-boneblack-pedro.dts
+@@ -0,0 +1,28 @@
++/dts-v1/;
++#include "am335x-boneblack.dts"
++
++/* override the model name */
++/ {
++	model = "BeagleBone Black Pedro's Media Player";
++};
++
++&am33xx_pinmux {
++  i2c1_pins: pinmux_i2c1_pins {
++    pinctrl-single,pins = <
++      AM33XX_PADCONF(AM335X_PIN_SPI0_CS0, PIN_INPUT_PULLUP, MUX_MODE2) /* spi0_cs0.i2c1_scl */
++      AM33XX_PADCONF(AM335X_PIN_SPI0_D1, PIN_INPUT_PULLUP, MUX_MODE2) /* spi0_d1.i2c1_sda */
++    >;
++  };
++};
++
++&i2c1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c1_pins>;
++	status = "okay";
++	clock-frequency = <100000>;
++
++	nunchuk: joystick@52 {
++		compatible = "nintendo,nunchuk";
++		reg = <0x52>;
++	};
++};
+\ No newline at end of file
+-- 
+2.43.0
+

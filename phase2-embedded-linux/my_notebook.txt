@@ -1758,9 +1758,38 @@
       to a device yet...
 
     - Now we modify the device tree to declare the Nunchuck device
+      Notice that the device driver declared:
 
+      /* Specification of supported Device Tree devices */
+      static const struct of_device_id nunchuk_dt_match[] = {
+              { .compatible = "nintendo,nunchuk" },
+              { },
+      };
 
-    CONTINUE IN PAGE 34
+      Which matches what we are adding in the DTS.
+    - Modify the DTS and compile the DTB. Place in the ftfp server and restart.
+    - Now loading the module should also be able to probe the device...
+      (TODO try later when connected)
+    - Check the contents of the /sys/bus/i2c/drivers and /devices
+
+    - Now we modify the board's model name by overwritting the property "model"
+      that lives in the root node. We don't change the original DTS - but instead
+      our own, custom DTS:
+        / {
+          model = "BeagleBone Black media player";
+        };
+    - Recompile the device tree and reboot the board with the new blob. Now it
+      should show the new name when booting or when checking
+        /sys/firmware/devicetree/base/model
+
+        [    0.000000] OF: fdt: Machine model: BeagleBone Black Pedro's Media Player
+
+    - Next we create a Patch for the Linux kernel, containing our own personal
+      changes
+    - This modified the versions of the kernel and the versions of the modules:
+    - That means a rebuild of the modules and kernel is required (plus reinstallation
+      of the modules)
+      - uname -a confirms it
 
   ********************************************************
 
